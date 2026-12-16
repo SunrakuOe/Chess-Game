@@ -1,0 +1,157 @@
+classDiagram
+    direction TB
+
+    class Const {
+        -WIDTH: Integer
+        -HEIGHT: Integer
+        -ROWS: Integer
+        -COLS: Integer
+        -SQSIZE: Integer
+    }
+    class Main {
+        -screen: pygame.Surface
+        +mainloop()
+    }
+    class Game {
+        -next_player: String
+        -gamemode: String
+        +show_bg()
+        +show_pieces()
+        +show_moves()
+        +show_last_move()
+        +show_hover()
+        +reset()
+        +change_theme()
+        +sound_effect()
+        +next_turn()
+        +change_gamemode()
+        +set_hover()
+        +select_piece()
+        +unselect_piece()
+    }
+    class AI {
+        -engine: String
+        -depth: Integer
+        -color: String
+        -boards_explored: Integer
+        +eval()
+        +minimax()
+        +heatmap()
+        +threats()
+        +book_move()
+        +get_moves()
+    }
+    class Book {
+        -_create()
+        +next_move()
+    }
+    class Node {
+        -value: Integer
+        -weight: Float
+        -prob: Float
+        +add_child()
+        +add_children()
+        +calc_prob()
+        +get_child()
+        +choose_child()
+    }
+    class Board {
+        -_create()
+        -_add_pieces()
+        +move()
+        +check_promotion()
+        +valid_move()
+        +calc_moves()
+    }
+    class Square {
+        -row: Integer
+        -col: Integer
+        -alphacol: Char
+        +has_piece()
+        +has_team_piece()
+        +has_rival_piece()
+        +isempty()
+        +isempty_or_rival()
+    }
+    class Move
+    class Dragger {
+        -dragging: Boolean
+        -mouseX: Integer
+        -mouseY: Integer
+        -initial_row: Integer
+        -initial_col: Integer
+        +update_blit()
+        +update_mouse()
+        +save_initial()
+        +drag_piece()
+        +undrag_piece()
+    }
+    class Piece {
+        -name: String
+        -color: String
+        -value: Integer
+        -moved: Boolean
+        -texture: String
+        -texture_rect: pygame.Rect
+        +add_move()
+        +set_texture()
+    }
+    class Pawn {
+        -dir: Integer
+    }
+    class Knight
+    class Bishop
+    class Rook
+    class Queen
+    class King
+    class Config {
+        -idx: Integer
+        -font: pygame.font
+        -_add_themes()
+        +change_theme()
+    }
+    class Theme
+    class Color {
+        -light: String
+        -dark: String
+    }
+    class Sound {
+        -path: String
+        -sound: pygame.Sound
+        +play()
+    }
+
+    Main --> "1" Game : +game
+
+    Game --> "1" Board : +board
+    Game --> "1" AI : +AI
+    Game --> "1" Dragger : +dragger
+    Game --> "1" Config : +config
+    Game --> "0..1" Square : +hovered_square
+    Game --> "0..1" Piece : +selected_piece
+
+    AI --> "1" Book : +book
+    Book --> "1" Node : +head
+    Node --> "*" Node : +children
+
+    Board --> "*" Square : +squares
+    Board --> "0..1" Move : +last_move
+    Move --> "1" Square : +initial
+    Move --> "1" Square : +final
+    Square --> "0..1" Piece : +piece
+    Piece --> "*" Move : +moves
+    Dragger --> "0..1" Piece : +piece
+
+    Piece <|-- Pawn
+    Piece <|-- Knight
+    Piece <|-- Bishop
+    Piece <|-- Rook
+    Piece <|-- Queen
+    Piece <|-- King
+
+    Config --> "*" Theme : +themes
+    Config --> "1" Sound : +move_sound
+    Config --> "1" Sound : +capture_sound
+    Theme --> "1" Color : +trace
+    Theme --> "1" Color : +bg
+    Theme --> "1" Color : +moves

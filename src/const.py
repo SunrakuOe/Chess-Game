@@ -1,6 +1,6 @@
 # Screen dimensions
-WIDTH = 650
-HEIGHT = 650
+WIDTH = 500
+HEIGHT = 500
 
 
 # Board dimensions

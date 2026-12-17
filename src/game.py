@@ -1,10 +1,12 @@
 import pygame
 from const import *
-
+from board import Board
+from dragger import Dragger
 
 class Game:
     def __init__(self):
-        pass
+        self.board = Board()
+        self.dragger = Dragger()
 
     # Show methodes
     def show_bg(self, surface):
@@ -19,3 +21,16 @@ class Game:
                 rect = (row * SQSIZE, col * SQSIZE, SQSIZE, SQSIZE)
 
                 pygame.draw.rect(surface, color, rect)
+
+    def show_pieces(self, surface):
+        for row in range(ROWS):
+            for col in range(COLS):
+                if self.board.squares[row][col].has_piece():
+                    piece = self.board.squares[row][col].piece
+
+                    img = pygame.image.load(piece.texture)
+                    img_center = (col * SQSIZE + SQSIZE // 2, row * SQSIZE + SQSIZE // 2)
+                    # TODO: What does the get_rect() method of pygame actually give
+                    piece.texture_rect = img.get_rect(center=img_center)
+                    surface.blit(img, piece.texture_rect)
+

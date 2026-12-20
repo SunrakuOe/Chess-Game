@@ -3,6 +3,7 @@ from const import *
 from board import Board
 from dragger import Dragger
 
+
 class Game:
     def __init__(self):
         self.board = Board()
@@ -13,9 +14,9 @@ class Game:
         for row in range(ROWS):
             for col in range(COLS):
                 if (row + col) % 2 == 0:
-                    color = (238,238,210)  # lighter mint
+                    color = (238, 238, 210)  # lighter mint
                 else:
-                    color = (118,150,86)  # darker mint
+                    color = (118, 150, 86)  # darker mint
 
                 # (where we are gonna start in the x axis, where we are gonna start in the y axis, how much you want to go in the x, how much you want to go in the y)
                 rect = (row * SQSIZE, col * SQSIZE, SQSIZE, SQSIZE)
@@ -28,9 +29,27 @@ class Game:
                 if self.board.squares[row][col].has_piece():
                     piece = self.board.squares[row][col].piece
 
-                    img = pygame.image.load(piece.texture)
-                    img_center = (col * SQSIZE + SQSIZE // 2, row * SQSIZE + SQSIZE // 2)
-                    # TODO: What does the get_rect() method of pygame actually give
-                    piece.texture_rect = img.get_rect(center=img_center)
-                    surface.blit(img, piece.texture_rect)
+                    # all pieces except the dragger piece should displayed
+                    if piece is not self.dragger.piece:
+                        img = pygame.image.load(piece.texture)
+                        img_center = (
+                            col * SQSIZE + SQSIZE // 2,
+                            row * SQSIZE + SQSIZE // 2,
+                        )
+                        # TODO: What does the get_rect() method of pygame actually give
+                        piece.texture_rect = img.get_rect(center=img_center)
+                        surface.blit(img, piece.texture_rect)
 
+    def show_moves(self, surface):
+        if self.dragger.dragging: 
+            piece = self.dragger.piece
+
+            for move in piece.moves:
+                color = (
+                    "#C86464"
+                    if (move.final.row + move.final.col) % 2 == 0
+                    else "#C84646"
+                )
+                rect = (move.final.col * SQSIZE, move.final.row * SQSIZE, SQSIZE, SQSIZE)
+
+                pygame.draw.rect(surface, color, rect)

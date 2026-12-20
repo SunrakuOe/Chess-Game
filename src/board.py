@@ -1,6 +1,8 @@
 from const import *
 from square import Square
 from piece import *
+from move import Move
+
 
 class Board:
     def __init__(self):
@@ -8,6 +10,90 @@ class Board:
         self._create()
         self._add_pieces("white")
         self._add_pieces("black")
+
+    def calc_moves(self, piece:Piece, row:int, col:int):
+        # NOTE: this method is gonna calculate all the possible(valid) moves of an specific piece on a specific positon
+
+        def knight_moves():
+            # there are max 8 possible moves of a knight
+            possible_moves = [
+                (row + 2, col + 1),
+                (row + 2, col - 1),
+                (row - 2, col + 1),
+                (row - 2, col - 1),
+                (row + 1, col + 2),
+                (row + 1, col - 2),
+                (row - 1, col + 2),
+                (row - 1, col - 2),
+            ]
+            # possible_moves = [(1,3)]
+
+            for possible_move in possible_moves:
+                possible_move_row, possible_move_col = possible_move
+
+                if Square.in_range(possible_move_row, possible_move_col):
+                    if self.squares[possible_move_row][
+                        possible_move_col
+                    ].is_empty_or_rival(piece.color):
+                        initial = Square(row, col)
+                        final = Square(possible_move_row, possible_move_col)
+                        move = Move(initial, final)
+                        piece.add_move(move)
+
+        def pawn_moves():
+            # steps 
+            steps = 1 if piece.moved else 2
+
+            # vertical moves    
+            start = row + piece.dir
+            end = row + (piece.dir * (steps + 1)) # the end step exclusive - exclusive because if we take it inclusive then it will be difficult to write the for loop below because for whites we have to do -1 in the end and for black we have to do +1. so it will be a little more messy there so we did it here (make the end exclusive)
+
+            # print("Steps: ", start, end)
+
+            for move_row in range(start, end, piece.dir):
+                if Square.in_range(move_row):
+                    if self.squares[move_row][col].is_empty():
+                        initial =  Square(row, col)
+                        final = Square(move_row, col)
+                        move = Move(initial, final)
+                        piece.add_move(move)
+                    else:
+                        # we are blocked
+                        break
+                else:
+                    # no possible squares to go
+                    break
+                
+
+
+            # diagonal moves
+            diagonal_moves = [
+                (row + piece.dir, col - 1),
+                (row + piece.dir, col + 1)
+            ]
+
+            for diagonal_move in diagonal_moves:
+                diagonal_move_row, diagonal_move_col = diagonal_move
+                if Square.in_range(diagonal_move_row, diagonal_move_col):
+                    if self.squares[diagonal_move_row][diagonal_move_col].has_rival_piece(piece.color):
+                        initial = Square(row, col)
+                        final = Square(diagonal_move_row, diagonal_move_col)
+                        move = Move(initial, final)
+                        piece.add_move(move)
+                    
+            
+        if isinstance(piece, Pawn):
+            pawn_moves()
+        elif isinstance(piece, Rook):
+            pass
+        elif isinstance(piece, Knight):
+            knight_moves()
+        elif isinstance(piece, Bishop):
+            pass
+        elif isinstance(piece, Queen):
+            pass
+        elif isinstance(piece, King):
+            pass
 
     def _create(self):
         for row in range(ROWS):
@@ -25,7 +111,6 @@ class Board:
         self.squares[row_other][0] = Square(row_other, 0, Rook(color))
         self.squares[row_other][7] = Square(row_other, 7, Rook(color))
 
-
         # knights
         self.squares[row_other][1] = Square(row_other, 1, Knight(color))
         self.squares[row_other][6] = Square(row_other, 6, Knight(color))
@@ -39,6 +124,3 @@ class Board:
 
         # king
         self.squares[row_other][4] = Square(row_other, 4, King(color))
-
-        
-

@@ -25,6 +25,7 @@ class Main:
             game.show_last_move(screen)
             game.show_moves(screen)
             game.show_pieces(screen)
+            game.show_hover(screen)
 
             if dragger.dragging:
                 dragger.update_blit(screen)
@@ -56,6 +57,10 @@ class Main:
 
                 # mouse motion
                 elif event.type == pygame.MOUSEMOTION:
+                    row = event.pos[1] // SQSIZE
+                    col = event.pos[0] // SQSIZE
+                    game.set_hover(row, col)
+
                     if dragger.dragging:
                         dragger.update_mouse(event.pos)
                         # these below 2 lines are written to make the drage more smoothe and no zittery
@@ -63,6 +68,7 @@ class Main:
                         game.show_last_move(screen)
                         game.show_moves(screen)
                         game.show_pieces(screen)
+                        game.show_hover(screen)
 
                         dragger.update_blit(screen)
 

@@ -9,6 +9,7 @@ class Game:
         self.board = Board()
         self.dragger = Dragger()
         self.next_player = "white"
+        self.hovered_square = None
 
     # Show methodes
     def show_bg(self, surface):
@@ -71,6 +72,19 @@ class Game:
                 rect = (square.col * SQSIZE, square.row * SQSIZE, SQSIZE, SQSIZE)
                 pygame.draw.rect(surface, color, rect)
 
+    def show_hover(self, surface):
+        
+        if self.hovered_square:
+
+            color = (180, 180, 180)
+            rect = (self.hovered_square.col * SQSIZE, self.hovered_square.row * SQSIZE, SQSIZE, SQSIZE)
+
+            #blti
+            pygame.draw.rect(surface, color, rect, width=3)
+
     # other methods
     def toggle_turn(self):
         self.next_player = "white" if self.next_player == "black" else "black"
+
+    def set_hover(self, row, col):
+        self.hovered_square = self.board.squares[row][col]

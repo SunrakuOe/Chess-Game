@@ -8,6 +8,7 @@ class Game:
     def __init__(self):
         self.board = Board()
         self.dragger = Dragger()
+        self.next_player = "white"
 
     # Show methodes
     def show_bg(self, surface):
@@ -41,7 +42,7 @@ class Game:
                         surface.blit(img, piece.texture_rect)
 
     def show_moves(self, surface):
-        if self.dragger.dragging: 
+        if self.dragger.dragging:
             piece = self.dragger.piece
 
             for move in piece.moves:
@@ -50,6 +51,15 @@ class Game:
                     if (move.final.row + move.final.col) % 2 == 0
                     else "#C84646"
                 )
-                rect = (move.final.col * SQSIZE, move.final.row * SQSIZE, SQSIZE, SQSIZE)
+                rect = (
+                    move.final.col * SQSIZE,
+                    move.final.row * SQSIZE,
+                    SQSIZE,
+                    SQSIZE,
+                )
 
                 pygame.draw.rect(surface, color, rect)
+
+    # other methods
+    def toggle_turn(self):
+        self.next_player = "white" if self.next_player == "black" else "black"

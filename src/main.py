@@ -3,6 +3,8 @@ import sys
 
 from const import *
 from game import Game
+from move import Move
+from square import Square
 
 class Main:
     def __init__(self):
@@ -54,11 +56,30 @@ class Main:
                         game.show_bg(screen)
                         game.show_moves(screen)
                         game.show_pieces(screen)
-
+ 
                         dragger.update_blit(screen)
 
                 # click release
                 elif event.type == pygame.MOUSEBUTTONUP:
+
+                    if dragger.dragging:
+                        dragger.update_mouse(event.pos)
+
+                        # parsing from the mouse coordinate to board(row, c ol) coordinates
+                        released_row = dragger.mouseY // SQSIZE
+                        released_col = dragger.mouseX // SQSIZE
+
+                        # creating the possible move
+                        initial = Square(dragger.initial_row, dragger.initial_col)
+                        final = Square(released_row, released_col)
+                        move = Move(initial, final)
+
+                        # checking it is a valid move or not
+                        if board.valid_move(dragger.piece, move):
+                            # making the move
+                            board.move(piece, move)
+                            game.show_bg(screen)
+                            game.show_pieces(screen)
                     dragger.undrag_piece()
 
                 # quit the applicaton

@@ -6,7 +6,7 @@ class Piece:
         self.name = name
         self.color = color
         value_sign = 1 if color == "white" else -1
-        self.value = value * value_sign 
+        self.value = value * value_sign
         self.moves = []
         self.moved = False
         self.texture = texture
@@ -18,6 +18,9 @@ class Piece:
 
     def add_move(self, move):
         self.moves.append(move)
+
+    def clear_moves(self):
+        self.moves = []
 
 
 class Pawn(Piece):

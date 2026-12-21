@@ -25,3 +25,8 @@ class Square:
             if 0 < arg > 7:
                 return False
         return True
+
+    def __eq__(self, value):
+        if not isinstance(value, Square):
+            return False
+        return self.row == value.row and self.col == value.col

@@ -22,6 +22,7 @@ class Main:
         board = self.game.board
         while True:
             game.show_bg(screen)
+            game.show_last_move(screen)
             game.show_moves(screen)
             game.show_pieces(screen)
 
@@ -49,6 +50,7 @@ class Main:
                             dragger.drag_piece(piece)
 
                             game.show_bg(screen)
+                            game.show_last_move(screen)
                             game.show_moves(screen)
                             game.show_pieces(screen)
 
@@ -58,6 +60,7 @@ class Main:
                         dragger.update_mouse(event.pos)
                         # these below 2 lines are written to make the drage more smoothe and no zittery
                         game.show_bg(screen)
+                        game.show_last_move(screen)
                         game.show_moves(screen)
                         game.show_pieces(screen)
 
@@ -83,6 +86,7 @@ class Main:
                             # making the move
                             board.move(piece, move)
                             game.show_bg(screen)
+                            game.show_last_move(screen)
                             game.show_pieces(screen)
                             # toggling the turn
                             game.toggle_turn()

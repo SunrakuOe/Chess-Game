@@ -60,6 +60,17 @@ class Game:
 
                 pygame.draw.rect(surface, color, rect)
 
+    def show_last_move(self, surface):
+        if self.board.last_move:
+            initial = self.board.last_move.initial
+            final = self.board.last_move.final
+
+            for square in [initial, final]:
+                color = (244, 247, 116) if (square.row + square.col) % 2 == 0 else (172, 195, 51)
+
+                rect = (square.col * SQSIZE, square.row * SQSIZE, SQSIZE, SQSIZE)
+                pygame.draw.rect(surface, color, rect)
+
     # other methods
     def toggle_turn(self):
         self.next_player = "white" if self.next_player == "black" else "black"
